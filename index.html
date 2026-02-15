@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Proposal 💖</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #ffe6f2;
+        text-align: center;
+        margin:0;
+        overflow:hidden;
+        transition: background 1s;
+    }
+
+    h1 {
+        color:#ff3399;
+        font-size:3em;
+        margin-bottom:30px;
+        animation:popIn 1s ease-out;
+    }
+
+    @keyframes popIn {
+        0% { transform: scale(0); opacity:0; }
+        100% { transform: scale(1); opacity:1; }
+    }
+
+    .button-container {
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+        margin-bottom:30px;
+    }
+
+    button {
+        padding:15px 30px;
+        font-size:1.5em;
+        border:none;
+        border-radius:15px;
+        cursor:pointer;
+        background:#ff66b2;
+        color:white;
+        transition:0.2s;
+        position:relative;
+    }
+
+    button:hover {
+        transform:scale(1.2);
+        background:#ff3399;
+    }
+
+    .heart {
+        position:absolute;
+        width:20px;
+        height:20px;
+        background:red;
+        transform:rotate(-45deg);
+        animation:floatUp 2s linear forwards;
+        z-index:5;
+    }
+
+    .heart::before, .heart::after {
+        content:'';
+        position:absolute;
+        width:20px;
+        height:20px;
+        background:red;
+        border-radius:50%;
+    }
+
+    .heart::before { top:-10px; left:0; }
+    .heart::after { left:10px; top:0; }
+
+    @keyframes floatUp {
+        0% { opacity:1; transform:translateY(0) rotate(-45deg) scale(1); }
+        100% { opacity:0; transform:translateY(-300px) rotate(-45deg) scale(2); }
+    }
+
+    .confetti {
+        position:absolute;
+        width:10px;
+        height:10px;
+        background:red;
+        opacity:0.8;
+        transform:rotate(45deg);
+        animation:fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+        0% { transform:translateY(0) rotate(0deg); }
+        100% { transform:translateY(100vh) rotate(720deg); }
+    }
+</style>
+</head>
+<body>
+
+<h1 id="title">Will you be my girlfriend? 💖</h1>
+<div class="button-container" id="buttons">
+    <button onclick="level2('yes')">Yes ❤️</button>
+    <button onclick="alert('Take your time 😇')">Maybe 🤔</button>
+    <button onclick="level2('secret')">Secret Surprise 🎁</button>
+</div>
+
+<script>
+let currentLevel = 1;
+
+// Heart and confetti functions
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random()*window.innerWidth+'px';
+    heart.style.top = window.innerHeight+'px';
+    heart.style.background = `hsl(${Math.random()*360},70%,60%)`;
+    heart.style.width=heart.style.height=Math.random()*30+15+'px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),2000);
+}
+
+function createConfetti() {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random()*window.innerWidth+'px';
+    confetti.style.background = `hsl(${Math.random()*360},80%,60%)`;
+    document.body.appendChild(confetti);
+    setTimeout(()=>confetti.remove(),3000);
+}
+
+// Level 2
+function level2(choice) {
+    currentLevel = 2;
+    const title = document.getElementById('title');
+    const buttons = document.getElementById('buttons');
+    title.textContent = "Choose your path 💖";
+    document.body.style.background="#ffd6e8";
+
+    buttons.innerHTML = '';
+
+    const paths = ['Path A 🌟','Path B 🌈','Path C 💕'];
+    paths.forEach((text,index)=>{
+        const btn = document.createElement('button');
+        btn.textContent = text;
+        btn.onclick = ()=>level3(index);
+        buttons.appendChild(btn);
+    });
+}
+
+// Level 3
+function level3(path){
+    currentLevel =3;
+    const title = document.getElementById('title');
+    const buttons = document.getElementById('buttons');
+    title.textContent = "Final Decision! 💖";
+    document.body.style.background="#ffb3d9";
+    buttons.innerHTML = '';
+
+    const finalChoices = ['Yes! ❤️','Not Yet 😢','Secret Ending 🎁'];
+    finalChoices.forEach((text,index)=>{
+        const btn = document.createElement('button');
+        btn.textContent=text;
+        if(index===0){
+            btn.onclick = finalYes;
+        }else if(index===1){
+            btn.onclick = ()=>alert('Take your time 😇');
+        }else{
+            btn.onclick = finalSecret;
+        }
+        buttons.appendChild(btn);
+    });
+}
+
+// Final Yes Ending
+function finalYes(){
+    document.body.innerHTML=`
+        <h1>Yay! She said YES! ❤️</h1>
+        <p>Let's make amazing memories together! 💕</p>
+    `;
+    document.body.style.background="#ff99cc";
+    setInterval(createHeart,150);
+    setInterval(createConfetti,100);
+}
+
+// Secret Ending
+function finalSecret(){
+    document.body.innerHTML=`
+        <h1>🎁 Secret Surprise! 🎉</h1>
+        <p>You found the hidden ending! 💖✨</p>
+    `;
+    document.body.style.background="#ffe066";
+    setInterval(createHeart,150);
+    setInterval(createConfetti,100);
+}
+
+// Cursor hearts
+document.addEventListener('mousemove', e=>{
+    const cHeart = document.createElement('div');
+    cHeart.classList.add('heart');
+    cHeart.style.left=e.pageX+'px';
+    cHeart.style.top=e.pageY+'px';
+    cHeart.style.background = `hsl(${Math.random()*360},80%,70%)`;
+    cHeart.style.width=cHeart.style.height=Math.random()*20+10+'px';
+    document.body.appendChild(cHeart);
+    setTimeout(()=>cHeart.remove(),2000);
+});
+</script>
+
+</body>
+</html>
